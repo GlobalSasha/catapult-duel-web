@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#111827">
+    <title>Catapult Duel · Битва за Землю</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #111827; }
+      #game-shell { position: fixed; left: var(--game-left, 0px); top: var(--game-top, 0px); width: var(--game-width, 100vw); height: var(--game-height, 100dvh); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+      #unity-canvas { min-width: 0; min-height: 0; width: 100% !important; height: 100% !important; display: block; background: #231F20; }
+      #fullscreen { position: fixed; right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); z-index: 5; min-width: 44px; min-height: 44px; border: 1px solid #bf8b46; border-radius: 6px; color: #fff0ce; background: #211a13e6; font-size: 24px; cursor: pointer; touch-action: manipulation; }
+      #fullscreen[hidden] { display: none; }
+      #fullscreen-status { position: fixed; top: 58px; right: 8px; z-index: 5; max-width: 260px; color: #fff0ce; background: #211a13; font-size: 14px; }
+      #fullscreen-status:empty { display: none; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #111827; z-index: 2; }
+      #loading-card { width: min(320px, 76vw); text-align: center; }
+      #loading-title { margin-bottom: 14px; font-size: 20px; font-weight: 800; letter-spacing: .08em; }
+      #loading-track { height: 8px; overflow: hidden; border-radius: 999px; background: #334155; }
+      #loading-progress { width: 0; height: 100%; border-radius: inherit; background: #f59e0b; transition: width .12s linear; }
+      #loading-status { margin-top: 10px; color: #94a3b8; font-size: 13px; }
+      #error { display: none; position: fixed; inset: 20px; z-index: 3; place-items: center; padding: 24px; background: #450a0a; color: white; text-align: center; }
+      #rotate-hint { display: none; position: fixed; inset: 0; z-index: 4; place-items: center; padding: 28px; background: #111827; text-align: center; }
+      @media (orientation: portrait) and (pointer: fine) {
+        #unity-canvas { height: min(100%, 56.25vw) !important; }
+      }
+      @media (orientation: portrait) and (max-width: 760px) and (pointer: coarse) {
+        #rotate-hint { display: grid; }
+      }
+      #loading video, #loading button { display: none; }
+      #loading.cinema { background: #030508; z-index: 20; }
+      #loading.cinema video { display: block; position: absolute; width: 100%; height: 100%; object-fit: contain; }
+      #loading.cinema button { display: block; position: absolute; z-index: 2; top: max(12px,env(safe-area-inset-top)); padding: .65em 1.15em; color: #ffe4bb; background: #0b0c10d9; border: 1px solid #995730; font: bold clamp(12px,1vw,17px) Arial; cursor: pointer; }
+      #loading.cinema button:hover { border-color: #ffb765; color: white; }
+      #loading .skip { right: 3%; }
+      #loading .sound { left: 3%; }
+      .cinema #loading-card { position: absolute; bottom: 0; width: 100%; z-index: 1; }
+      .cinema #loading-title { display: none; }
+      .cinema #loading-track { height: 3px; background: #342119; }
+      .cinema #loading-status { position: absolute; bottom: 6px; width: 100%; color: #e9c79d; text-shadow: 0 1px 3px black; }
+    </style>
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="unity-canvas" width=960 height=600 tabindex="0"></canvas>
+    </main>
+    <button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>⛶</button>
+    <span id="fullscreen-status" role="status"></span>
+    <div id="loading">
+      <div id="loading-card">
+        <div id="loading-title">CATAPULT DUEL</div>
+        <div id="loading-track"><div id="loading-progress"></div></div>
+        <div id="loading-status">Загрузка игры…</div>
+      </div>
+    </div>
+    <div id="rotate-hint">Поверните устройство горизонтально, чтобы играть</div>
+    <div id="error"></div>
+    <script src="packed.js?v=1798718769"></script>
+    <script src="load.js?v=1798718769"></script>
+    <script src="Build/Player.loader.js?v=1798718769"></script>
+    <script>
+      const canvas = document.querySelector("#unity-canvas");
+      const loading = document.querySelector("#loading");
+      const progress = document.querySelector("#loading-progress");
+      const status = document.querySelector("#loading-status");
+      // The movie and Unity load independently. Either can finish first.
+      const prologue = (() => {
+        const query = new URLSearchParams(location.search);
+        const forced = query.get('intro') === '1';
+        const silent = query.get('silentTest') === '1';
+        const bypass = { ready() { loading.remove(); canvas.focus(); }, stop() {} };
+        if (!forced && (silent || query.has('intro') || query.has('perf') ||
+            query.has('pilotArena') || query.has('battleModels') ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches)) return bypass;
+        try { if (!forced && sessionStorage.getItem('duel-intro-pilots-v4')) return bypass; } catch {}
+        const movie = document.createElement('video');
+        const skip = document.createElement('button');
+        const sound = document.createElement('button');
+        movie.muted = true;
+        movie.playsInline = true;
+        movie.setAttribute('aria-label', 'Битва за Землю. Предыстория Catapult Duel');
+        skip.textContent = 'Пропустить  ›';
+        sound.textContent = 'С начала со звуком';
+        skip.className = 'skip';
+        sound.className = 'sound';
+        let finished = false, loaded = false, url, timer;
+        const controller = new AbortController();
+        function keys(e) {
+          e.stopImmediatePropagation();
+          if (e.key === 'Escape' && e.type === 'keydown') stop();
+        }
+        function stop() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          controller.abort();
+          for (const event of ['keydown','keyup','keypress']) window.removeEventListener(event, keys, true);
+          movie.pause();
+          movie.removeAttribute('src');
+          movie.load();
+          if (url) URL.revokeObjectURL(url);
+          movie.remove(); skip.remove(); sound.remove();
+          loading.classList.remove('cinema');
+          if (loaded) bypass.ready();
+        }
+        skip.onclick = stop;
+        let startedWithSound = false;
+        sound.onclick = () => {
+          if (!startedWithSound) {
+            startedWithSound = true;
+            movie.currentTime = 0;
+            clearTimeout(timer);
+            timer = setTimeout(stop, (movie.duration + 8) * 1000);
+          }
+          movie.muted = !movie.muted;
+          sound.textContent = movie.muted ? 'Включить звук' : 'Выключить звук';
+        };
+        movie.onended = movie.onerror = stop;
+        movie.onplaying = () => {
+          if (finished) return;
+          try { sessionStorage.setItem('duel-intro-pilots-v4','1'); } catch {}
+          clearTimeout(timer);
+          timer = setTimeout(stop, (movie.duration + 8) * 1000);
+          loading.classList.add('cinema');
+        };
+        loading.append(movie,skip);
+        if (!silent) loading.append(sound);
+        for (const event of ['keydown','keyup','keypress']) window.addEventListener(event, keys, true);
+        timer = setTimeout(stop, 6000);
+        fetch('prologue.mp4?v=pilots4', {signal: controller.signal}).then(response => {
+          if (!response.ok) throw Error('Movie unavailable');
+          return response.blob();
+        }).then(data => {
+          if (finished) return;
+          url = URL.createObjectURL(data.slice(0,data.size,'video/mp4'));
+          movie.src = url;
+          return movie.play();
+        }).catch(stop);
+        return {stop, ready() {
+          loaded = true;
+          status.textContent = 'Игра готова';
+          if (finished) bypass.ready();
+        }};
+      })();
+      const error = document.querySelector("#error");
+      // Android browser bars change the visible viewport independently of legacy 100vh.
+      // Fit the canvas before Unity starts and on bar/orientation/fullscreen changes.
+      const shell = document.querySelector("#game-shell");
+      const fullscreenButton = document.querySelector("#fullscreen");
+      const fullscreenStatus = document.querySelector("#fullscreen-status");
+      function fitGameViewport() {
+        const viewport = document.fullscreenElement ? null : window.visualViewport;
+        const width = Math.max(1, Math.min(window.innerWidth, viewport ? viewport.width : window.innerWidth));
+        const height = Math.max(1, Math.min(window.innerHeight, viewport ? viewport.height : window.innerHeight));
+        shell.style.setProperty("--game-width", `${width}px`);
+        shell.style.setProperty("--game-height", `${height}px`);
+        shell.style.setProperty("--game-left", `${viewport ? viewport.offsetLeft : 0}px`);
+        shell.style.setProperty("--game-top", `${viewport ? viewport.offsetTop : 0}px`);
+      }
+      function refreshFullscreenButton() {
+        const touch = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches;
+        fullscreenButton.hidden = !touch || !document.fullscreenEnabled || !!document.fullscreenElement;
+      }
+      fullscreenButton.addEventListener("click", () => {
+        fullscreenStatus.textContent = "";
+        // Keep the request directly within this user gesture; never enter automatically.
+        const request = shell.requestFullscreen();
+        if (request && request.catch) request.catch(() => {
+          fullscreenStatus.textContent = "Полный экран недоступен. Игра подстроена под окно браузера.";
+        });
+      });
+      window.addEventListener("resize", fitGameViewport);
+      window.addEventListener("orientationchange", fitGameViewport);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", fitGameViewport);
+        window.visualViewport.addEventListener("scroll", fitGameViewport);
+      }
+      document.addEventListener("fullscreenchange", () => {
+        fitGameViewport();
+        refreshFullscreenButton();
+      });
+      fitGameViewport();
+      refreshFullscreenButton();
+      const dataUrl = "Build/Player.data?v=1798718769";
+
+      function catapultCacheControl(url) {
+        // Unity's IndexedDB metadata lookup can stall before any arena request starts.
+        // Bypass that additional cache only for our content-addressed arena bundles.
+        // fetch still follows the host's normal HTTP caching headers.
+        try {
+          const target = new URL(url, document.baseURI);
+          const arenas = new URL("StreamingAssets/Arenas/", document.baseURI);
+          if (target.origin === arenas.origin && target.pathname.startsWith(arenas.pathname)
+            && /^[a-z]+-[a-f0-9]{64}\.bundle$/.test(target.pathname.slice(arenas.pathname.length))) {
+            return "no-store";
+          }
+        } catch (_) { /* Preserve the loader's default policy for other URLs. */ }
+        return url === dataUrl ? "no-store" : /\.bundle/.test(url) ? "must-revalidate" : "no-store";
+      }
+
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl,
+        cacheControl: catapultCacheControl,
+        frameworkUrl: "Build/Player.framework.js?v=1798718769",
+        codeUrl: "Build/Player.wasm?v=1798718769",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "CatapultDuel",
+        productVersion: "0.1.0",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      }, (value) => {
+        progress.style.width = `${Math.round(value * 100)}%`;
+        status.textContent = `Загрузка игры: ${Math.round(value * 100)}%`;
+      }).then((unityInstance) => {
+        window.__CATAPULT_DUEL_UNITY__ = unityInstance;
+        unityInstance.SendMessage("Catapult Duel", "RefreshQaSnapshot");
+        prologue.ready();
+      }).catch((message) => {
+        prologue.stop();
+        loading.remove();
+        error.style.display = "grid";
+        error.textContent = `Не удалось запустить игру: ${message}`;
+      });
+    </script>
+  </body>
+</html>

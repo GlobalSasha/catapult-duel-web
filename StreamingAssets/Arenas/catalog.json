@@ -1,0 +1,270 @@
+{
+    "version": 1,
+    "arenas": [
+        {
+            "id": "AshFoundry",
+            "file": "ashfoundry-1312f5daed7d6ea9c7d6fe15fbb523a8651d412a5cabb9c6c4c4115f6292ccdf.bundle",
+            "sha256": "1312f5daed7d6ea9c7d6fe15fbb523a8651d412a5cabb9c6c4c4115f6292ccdf",
+            "crc": 2753355154,
+            "bytes": 47148799,
+            "layers": [
+                "center",
+                "flywheel",
+                "left",
+                "right",
+                "sky",
+                "terrain",
+                "vista"
+            ]
+        },
+        {
+            "id": "NewYork",
+            "file": "newyork-3546d467883c023d3db7fded8d343854793a1aa5ab9a18e214db9c27625ece50.bundle",
+            "sha256": "3546d467883c023d3db7fded8d343854793a1aa5ab9a18e214db9c27625ece50",
+            "crc": 1248548948,
+            "bytes": 30526614,
+            "layers": [
+                "airship",
+                "bridge-fragment-front",
+                "center",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "London",
+            "file": "london-014d14b6e5a70777a82e14b3db612e1ad6e4b8d8c2607726f9d06b710b37ec71.bundle",
+            "sha256": "014d14b6e5a70777a82e14b3db612e1ad6e4b8d8c2607726f9d06b710b37ec71",
+            "crc": 4080300944,
+            "bytes": 33615427,
+            "layers": [
+                "center",
+                "gulls",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "terrain",
+                "terrain-rim",
+                "thames"
+            ]
+        },
+        {
+            "id": "Paris",
+            "file": "paris-a6583a314c42a6a40c69de1a595767d5dc0bc4c0bedfabf3f5b7c5b6c232e943.bundle",
+            "sha256": "a6583a314c42a6a40c69de1a595767d5dc0bc4c0bedfabf3f5b7c5b6c232e943",
+            "crc": 140256238,
+            "bytes": 29703012,
+            "layers": [
+                "aircraft",
+                "center",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Tokyo",
+            "file": "tokyo-6f9198eaaabfa1a193e7cbfa627c84791c774fa41f89278f15e9775614f3963a.bundle",
+            "sha256": "6f9198eaaabfa1a193e7cbfa627c84791c774fa41f89278f15e9775614f3963a",
+            "crc": 1410514889,
+            "bytes": 33470620,
+            "layers": [
+                "center",
+                "drone",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Rome",
+            "file": "rome-5289521ff1b4584a35203068d79dce921d07348900ee49b8f0e9d2a144a181a9.bundle",
+            "sha256": "5289521ff1b4584a35203068d79dce921d07348900ee49b8f0e9d2a144a181a9",
+            "crc": 660869495,
+            "bytes": 29801858,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "swifts",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Sydney",
+            "file": "sydney-11ef8510862f9b87ae53e4abed4a6eeb78524f1ab87ed7ab2ea7c974e4ea4223.bundle",
+            "sha256": "11ef8510862f9b87ae53e4abed4a6eeb78524f1ab87ed7ab2ea7c974e4ea4223",
+            "crc": 181085912,
+            "bytes": 22409198,
+            "layers": [
+                "center",
+                "gulls",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Dubai",
+            "file": "dubai-31e5f833bec8a89caae275271e56dde4bec31e353cceb063a7b57c739e9c17cd.bundle",
+            "sha256": "31e5f833bec8a89caae275271e56dde4bec31e353cceb063a7b57c739e9c17cd",
+            "crc": 2944004295,
+            "bytes": 51203321,
+            "layers": [
+                "aircraft",
+                "bridge-fragment-front",
+                "center",
+                "left",
+                "right",
+                "shore",
+                "sky",
+                "sky-clouds",
+                "strata",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Shanghai",
+            "file": "shanghai-315340e3d229f9063aa98ce2d1fa39e9e8a07823c27808654ca8761e33e6f3ea.bundle",
+            "sha256": "315340e3d229f9063aa98ce2d1fa39e9e8a07823c27808654ca8761e33e6f3ea",
+            "crc": 261289531,
+            "bytes": 37497810,
+            "layers": [
+                "center",
+                "drone",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Rio",
+            "file": "rio-a884b4efdc3be704f75764400aac77fe7ec625764dbd18eb1a391322561f3215.bundle",
+            "sha256": "a884b4efdc3be704f75764400aac77fe7ec625764dbd18eb1a391322561f3215",
+            "crc": 1127709750,
+            "bytes": 22671753,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "sky-clouds",
+                "swifts",
+                "terrain",
+                "terrain-rim",
+                "vista"
+            ]
+        },
+        {
+            "id": "Sun",
+            "file": "sun-b8a3ccd3655e63be628bdc0994de799fe273b44811b838aa0543b8f648af6f6b.bundle",
+            "sha256": "b8a3ccd3655e63be628bdc0994de799fe273b44811b838aa0543b8f648af6f6b",
+            "crc": 3572292664,
+            "bytes": 4585124,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "terrain"
+            ]
+        },
+        {
+            "id": "Moon",
+            "file": "moon-cb533ec2cdcea6104e15f66c7632b33cc44f0f10b8e1f684b7f97634664e3506.bundle",
+            "sha256": "cb533ec2cdcea6104e15f66c7632b33cc44f0f10b8e1f684b7f97634664e3506",
+            "crc": 329140455,
+            "bytes": 3422243,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "terrain"
+            ]
+        },
+        {
+            "id": "Halloween",
+            "file": "halloween-7356c769f20be90972336e8cb285a901dcf88168bde17b3016490ca6b16232e5.bundle",
+            "sha256": "7356c769f20be90972336e8cb285a901dcf88168bde17b3016490ca6b16232e5",
+            "crc": 1114829517,
+            "bytes": 9945817,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "terrain"
+            ]
+        },
+        {
+            "id": "Moscow",
+            "file": "moscow-f50d791c5701c2ee4d7919e8f0c0474cb41279358e0354e2132281ee5f3cc13b.bundle",
+            "sha256": "f50d791c5701c2ee4d7919e8f0c0474cb41279358e0354e2132281ee5f3cc13b",
+            "crc": 3049113359,
+            "bytes": 10675277,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "terrain"
+            ]
+        },
+        {
+            "id": "Singapore",
+            "file": "singapore-26749a02d84e272a7cdb1aebc7d6820e3934d681ebcfa8fa8a473b67c6042d89.bundle",
+            "sha256": "26749a02d84e272a7cdb1aebc7d6820e3934d681ebcfa8fa8a473b67c6042d89",
+            "crc": 2062847348,
+            "bytes": 6052906,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "terrain"
+            ]
+        },
+        {
+            "id": "Boston",
+            "file": "boston-e7b7f0a57b22882b6226e2e4c9995c5ef1b59db20408964f80d0185f7ab8ec6b.bundle",
+            "sha256": "e7b7f0a57b22882b6226e2e4c9995c5ef1b59db20408964f80d0185f7ab8ec6b",
+            "crc": 189041200,
+            "bytes": 16836800,
+            "layers": [
+                "center",
+                "left",
+                "right",
+                "sky",
+                "terrain"
+            ]
+        }
+    ]
+}
