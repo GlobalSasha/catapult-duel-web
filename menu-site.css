@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--gold:#ffb954;--teal:#70b9bc;--rim:#49636b;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+#loading:not(.cinema){
+  background:linear-gradient(0deg,#020b10 1%,#07172198 32%,#06121b0a 70%),linear-gradient(90deg,#09161eb0,#0000 65%),#0f1b1e url(maps/London.jpg) center/cover no-repeat;
+  justify-items:start;align-items:end;padding:0 6vw min(10vh,90px)}
+#loading:not(.cinema) #loading-card{width:min(540px,86vw);text-align:left}
+#loading:not(.cinema) #loading-title{font:900 clamp(32px,5.2vw,72px)/1 Impact,"Arial Black",sans-serif;letter-spacing:-.025em;color:#ffeed3;text-shadow:0 2px 6px #000b}
+#loading-title strong{color:var(--gold)}
+#loading:not(.cinema) #loading-track{border-radius:0;background:#23353d;box-shadow:0 0 0 1px #7cb2b53d;height:6px;transform:skewX(-20deg)}
+#loading-progress{background:linear-gradient(90deg,#eb681d,#ffbe53);border-radius:0}
+#loading:not(.cinema) #loading-status{font-size:clamp(14px,1.3vw,19px);color:#e6eeed;margin-top:16px;min-height:44px}
+body.maps{width:min(93%,1510px);background:#091217 radial-gradient(ellipse at 38% 4%,#24383f 0%,#111f25 50%,#080e13 100%);min-height:100vh;padding:4vh 0 3vh}
+.maps b{font:700 13px/1.2 -apple-system,sans-serif;letter-spacing:.23em;color:var(--gold)}
+.maps h1{font-size:clamp(30px,3vw,52px);font-weight:770;letter-spacing:-.035em;color:#f4efe4;margin-top:5px}
+.maps a{border:1px solid var(--rim);border-radius:0;clip-path:polygon(0 11px,11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);background:linear-gradient(#263b43,#122028)}
+.maps header a{padding:14px 22px;background:linear-gradient(#ffc165,#f09131);color:#241508;border:0;font-weight:720}
+.maps p{color:#c3d3d5;margin:.45em 0 1.25em}
+.maps main{gap:clamp(8px,1.05vw,16px)}
+.maps main a{aspect-ratio:1.75}
+.maps main a::before{content:attr(data-index);position:absolute;z-index:2;left:0;top:0;padding:7px 10px 6px 12px;color:#ffe1aa;background:#07141ce3;font:700 12px/1.1 ui-monospace,monospace;clip-path:polygon(0 0,100% 0,100% 70%,80% 100%,0 100%)}
+.maps span{background:linear-gradient(transparent,#071018b8 50%,#02070afc);color:#fff3dd;font-size:clamp(15px,1.42vw,24px);padding:21% 6% 6%}
+.maps main a:is(:hover,:focus-visible){border-color:#ffb04e;outline:0}
+.maps main a:is(:hover,:focus-visible) span{color:#ffc469;box-shadow:inset 0 -4px #f4a949}
+.maps header a:is(:hover,:focus-visible){color:#111a1d;background:#ffd082}
+.maps footer{font-size:14px;line-height:1.45;color:#a6bdc2}
+@media(min-width:951px) and (max-height:730px){body.maps{padding:2.5vh 0}.maps main a{aspect-ratio:1.9}}
+@media(max-width:950px){.maps main a{aspect-ratio:1.9}.maps header a{font-size:14px;padding:12px 18px}}
+@media (orientation:landscape) {
+  html[data-catapult-duel-game*='"phase":"selection"'] #fullscreen {
+    right:auto;left:max(5px,env(safe-area-inset-left));top:max(5px,env(safe-area-inset-top));
+    border-color:var(--rim);background:#10232cf2;color:#ffcb86
+  }
+}

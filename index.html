@@ -41,7 +41,7 @@
       .cinema #loading-track { height: 3px; background: #342119; }
       .cinema #loading-status { position: absolute; bottom: 6px; width: 100%; color: #e9c79d; text-shadow: 0 1px 3px black; }
     </style>
-  </head>
+  <link rel="stylesheet" href="menu-site.css?v=1798720155"><link rel="icon" href="data:,"></head>
   <body>
     <main id="game-shell">
       <canvas id="unity-canvas" width=960 height=600 tabindex="0"></canvas>
@@ -50,16 +50,16 @@
     <span id="fullscreen-status" role="status"></span>
     <div id="loading">
       <div id="loading-card">
-        <div id="loading-title">CATAPULT DUEL</div>
+        <div id="loading-title">CATAPULT <strong>DUEL</strong></div>
         <div id="loading-track"><div id="loading-progress"></div></div>
-        <div id="loading-status">Загрузка игры…</div>
+        <div id="loading-status">Загрузка игры · около 607 МБ при первом запуске</div>
       </div>
     </div>
     <div id="rotate-hint">Поверните устройство горизонтально, чтобы играть</div>
     <div id="error"></div>
-    <script src="packed.js?v=1798718769"></script>
-    <script src="load.js?v=1798718769"></script>
-    <script src="Build/Player.loader.js?v=1798718769"></script>
+    <script src="packed.js?v=1798720155"></script>
+    <script src="load.js?v=1798720155"></script>
+    <script src="Build/Player.loader.js?v=1798720155"></script>
     <script>
       const canvas = document.querySelector("#unity-canvas");
       const loading = document.querySelector("#loading");
@@ -183,7 +183,7 @@
       });
       fitGameViewport();
       refreshFullscreenButton();
-      const dataUrl = "Build/Player.data?v=1798718769";
+      const dataUrl = "Build/Player.data?v=1798720155";
 
       function catapultCacheControl(url) {
         // Unity's IndexedDB metadata lookup can stall before any arena request starts.
@@ -204,8 +204,8 @@
         arguments: [],
         dataUrl,
         cacheControl: catapultCacheControl,
-        frameworkUrl: "Build/Player.framework.js?v=1798718769",
-        codeUrl: "Build/Player.wasm?v=1798718769",
+        frameworkUrl: "Build/Player.framework.js?v=1798720155",
+        codeUrl: "Build/Player.wasm?v=1798720155",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "CatapultDuel",
@@ -213,7 +213,7 @@
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       }, (value) => {
         progress.style.width = `${Math.round(value * 100)}%`;
-        status.textContent = `Загрузка игры: ${Math.round(value * 100)}%`;
+        status.textContent = value >= .9 ? 'Подготовка игры…' : 'Загрузка игры · '+Math.round(value*100)+'%';
       }).then((unityInstance) => {
         window.__CATAPULT_DUEL_UNITY__ = unityInstance;
         unityInstance.SendMessage("Catapult Duel", "RefreshQaSnapshot");
