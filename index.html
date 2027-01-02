@@ -41,7 +41,7 @@
       .cinema #loading-track { height: 3px; background: #342119; }
       .cinema #loading-status { position: absolute; bottom: 6px; width: 100%; color: #e9c79d; text-shadow: 0 1px 3px black; }
     </style>
-  <link rel="stylesheet" href="menu-site.css?v=1798883613"><link rel="icon" href="data:,"></head>
+  <link rel="stylesheet" href="menu-site.css?v=1798890622"><link rel="icon" href="data:,"></head>
   <body>
     <main id="game-shell">
       <canvas id="unity-canvas" width=960 height=600 tabindex="0"></canvas>
@@ -57,9 +57,9 @@
     </div>
     <div id="rotate-hint">Поверните устройство горизонтально, чтобы играть</div>
     <div id="error"></div>
-    <script src="packed.js?v=1798883613"></script>
-    <script src="load.js?v=1798883613"></script>
-    <script src="Build/Player.loader.js?v=1798883613"></script>
+    <script src="packed.js?v=1798890622"></script>
+    <script src="load.js?v=1798890622"></script>
+    <script src="Build/Player.loader.js?v=1798890622"></script>
     <script>
       const canvas = document.querySelector("#unity-canvas");
       const loading = document.querySelector("#loading");
@@ -183,7 +183,7 @@
       });
       fitGameViewport();
       refreshFullscreenButton();
-      const dataUrl = "Build/Player.data?v=1798883613";
+      const dataUrl = "Build/Player.data?v=1798890622";
 
       function catapultCacheControl(url) {
         // Unity's IndexedDB metadata lookup can stall before any arena request starts.
@@ -212,8 +212,8 @@
         arguments: [],
         dataUrl,
         cacheControl: catapultCacheControl,
-        frameworkUrl: "Build/Player.framework.js?v=1798883613",
-        codeUrl: "Build/Player.wasm?v=1798883613",
+        frameworkUrl: "Build/Player.framework.js?v=1798890622",
+        codeUrl: "Build/Player.wasm?v=1798890622",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "CatapultDuel",
