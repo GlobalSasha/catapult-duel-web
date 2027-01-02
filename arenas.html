@@ -2,17 +2,17 @@
 <style>
 *{box-sizing:border-box}body{background:#121516;color:#f8ecd5;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0 auto;width:min(94%,1500px);padding:3vh 0}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h1{font-size:clamp(28px,3vw,54px);letter-spacing:-.04em;margin:4px 0}b{color:#f5b566;letter-spacing:3px;font-size:12px}p{color:#c7c7bf;line-height:1.55;margin:.6em 0 1.15em}main{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}a{color:inherit;text-decoration:none;border:1px solid #44494a;border-radius:8px;display:block;position:relative;overflow:hidden;background:#272b2c}main a{aspect-ratio:1.65}img{width:100%;height:112%;transform:translateY(-9.5%);object-fit:cover}span{position:absolute;inset:auto 0 0;padding:24% 6% 6%;font-size:clamp(15px,1.4vw,25px);font-weight:680;line-height:1.2;background:linear-gradient(transparent,#0b0d0eed);text-shadow:0 2px 6px black}a:is(:hover,:focus-visible){outline:2px solid #ffbc63;color:#ffca81}header a{padding:12px 19px;font-weight:600;color:#ffca81}footer{margin-top:19px;color:#a6afaf;font-size:14px}@media(max-width:950px){main{grid-template-columns:repeat(3,1fr)}}@media(max-width:580px){main{grid-template-columns:repeat(2,1fr)}}
-</style><link rel="stylesheet" href="menu-site.css?v=1798837730"><link rel="icon" href="data:,"><body class="maps">
+</style><link rel="stylesheet" href="menu-site.css?v=1798876899"><link rel="icon" href="data:,"><body class="maps">
 <header><div><b>CATAPULT DUEL</b><h1>Выберите арену</h1></div><a id="menu">Главное меню игры →</a></header>
 <p>Crimson против Fighter · Два игрока за одним компьютером. Чтобы сменить арену, нажмите «Назад» в браузере.</p>
-<main></main><footer>WebGL · Первая загрузка около 607 МБ. При слабом соединении она может занять несколько минут.</footer>
+<main></main><footer>WebGL · Первая загрузка около 633 МБ. При слабом соединении она может занять несколько минут.</footer>
 <script>
-const host='./?v=1798837730&'+(new URLSearchParams(location.search).get('silentTest')==='1'?'silentTest=1':'intro=0');
+const host='./?v=1798876899&'+(new URLSearchParams(location.search).get('silentTest')==='1'?'silentTest=1':'intro=0');
 document.querySelector("#menu").href=host;
 const arenas={London:'Лондон',Rio:'Рио-де-Жанейро',Tokyo:'Токио',Sydney:'Сидней',Dubai:'Дубай',NewYork:'Нью-Йорк',Paris:'Париж',Rome:'Рим',Shanghai:'Шанхай',Moscow:'Москва',Singapore:'Сингапур',Boston:'Бостон',AshFoundry:'Ржавый завод',Sun:'Солнце',Moon:'Луна'};
 for(const [id,title] of Object.entries(arenas)){
  const a=document.createElement('a');a.id=id;a.dataset.index=String(document.querySelectorAll('main a').length+1).padStart(2,'0');a.href=host+'&battleModels=fighter&pilotArena='+id+'&pilotMachine=Crimson&pilotSwap=1';
- const img=document.createElement('img');img.alt='';img.onerror=()=>img.hidden=true;img.src='maps/'+id+'.jpg?v=1798837730';
+ const img=document.createElement('img');img.alt='';img.onerror=()=>img.hidden=true;img.src='maps/'+id+'.jpg?v=1798876899';
  const name=document.createElement('span');name.textContent=title;
  a.append(img,name);document.querySelector('main').append(a);
 }

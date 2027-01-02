@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
     <meta name="theme-color" content="#111827">
-    <title>Catapult Duel · Битва за Землю</title>
+    <link rel="preload" as="image" href="london-crimson.webp" fetchpriority="high"><title>Catapult Duel · Битва за Землю</title>
     <style>
       :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
       * { box-sizing: border-box; }
@@ -41,7 +41,7 @@
       .cinema #loading-track { height: 3px; background: #342119; }
       .cinema #loading-status { position: absolute; bottom: 6px; width: 100%; color: #e9c79d; text-shadow: 0 1px 3px black; }
     </style>
-  <link rel="stylesheet" href="menu-site.css?v=1798837730"><link rel="icon" href="data:,"></head>
+  <link rel="stylesheet" href="menu-site.css?v=1798876899"><link rel="icon" href="data:,"></head>
   <body>
     <main id="game-shell">
       <canvas id="unity-canvas" width=960 height=600 tabindex="0"></canvas>
@@ -51,15 +51,15 @@
     <div id="loading">
       <div id="loading-card">
         <div id="loading-title">CATAPULT <strong>DUEL</strong></div>
-        <div id="loading-track"><div id="loading-progress"></div></div>
-        <div id="loading-status">Загрузка игры · около 607 МБ при первом запуске</div>
+        <div id="loading-track" role="progressbar" aria-label="Загрузка игры" aria-valuenow="0"><div id="loading-progress"></div></div>
+        <div id="loading-status" data-percent="0%">Загрузка игры</div>
       </div>
     </div>
     <div id="rotate-hint">Поверните устройство горизонтально, чтобы играть</div>
     <div id="error"></div>
-    <script src="packed.js?v=1798837730"></script>
-    <script src="load.js?v=1798837730"></script>
-    <script src="Build/Player.loader.js?v=1798837730"></script>
+    <script src="packed.js?v=1798876899"></script>
+    <script src="load.js?v=1798876899"></script>
+    <script src="Build/Player.loader.js?v=1798876899"></script>
     <script>
       const canvas = document.querySelector("#unity-canvas");
       const loading = document.querySelector("#loading");
@@ -183,7 +183,7 @@
       });
       fitGameViewport();
       refreshFullscreenButton();
-      const dataUrl = "Build/Player.data?v=1798837730";
+      const dataUrl = "Build/Player.data?v=1798876899";
 
       function catapultCacheControl(url) {
         // Unity's IndexedDB metadata lookup can stall before any arena request starts.
@@ -200,21 +200,27 @@
         return url === dataUrl ? "no-store" : /\.bundle/.test(url) ? "must-revalidate" : "no-store";
       }
 
+      let percent = 0;
+      function updateProgress(value) {
+        percent = Math.max(percent, Math.min(100, Math.round(value * 100)));
+        progress.style.width = percent + '%';
+        progress.parentElement.setAttribute('aria-valuenow',String(percent));
+        status.dataset.percent = percent + '%';
+        status.textContent = percent >= 90 ? 'Подготовка игры…' : 'Загрузка игры';
+      }
       createUnityInstance(canvas, {
         arguments: [],
         dataUrl,
         cacheControl: catapultCacheControl,
-        frameworkUrl: "Build/Player.framework.js?v=1798837730",
-        codeUrl: "Build/Player.wasm?v=1798837730",
+        frameworkUrl: "Build/Player.framework.js?v=1798876899",
+        codeUrl: "Build/Player.wasm?v=1798876899",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "CatapultDuel",
         productVersion: "0.1.0",
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      }, (value) => {
-        progress.style.width = `${Math.round(value * 100)}%`;
-        status.textContent = value >= .9 ? 'Подготовка игры…' : 'Загрузка игры · '+Math.round(value*100)+'%';
-      }).then((unityInstance) => {
+      }, value => updateProgress(Math.min(.99,value))).then((unityInstance) => {
+        updateProgress(1);
         window.__CATAPULT_DUEL_UNITY__ = unityInstance;
         unityInstance.SendMessage("Catapult Duel", "RefreshQaSnapshot");
         prologue.ready();
